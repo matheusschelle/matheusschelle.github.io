@@ -38,12 +38,14 @@
     48 c&acirc;meras em 3 NVRs Intelbras transmitindo em tempo real, com detecc&atilde;o de pessoas e alertas.
     Esta p&aacute;gina &eacute; a porta de entrada fixa do painel ao vivo.
   </p>
-  <a class="go disabled" id="btn" href="#">ABRIR PAINEL AO VIVO</a>
+  <a class="go disabled" id="btn" href="#">ABRIR IA DO ESTOQUE</a>
   <div class="status"><span class="dot" id="dot"></span><span id="txt">verificando sinal&hellip;</span></div>
+  <a id="link-cams" class="status" style="display:none;margin-top:10px;color:#666;text-decoration:underline;cursor:pointer">painel de todas as c&acirc;meras &rarr;</a>
   <img class="qr" alt="QR Code" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fmatheusschelle.github.io%2F">
   <footer>Lifebox Maquete &middot; atualizada automaticamente</footer>
 
   <script>
+    const LB_TOKEN = 'f81780ce86b35573a9e4a510a10b85d2188b28f10c363126';
     const btn = document.getElementById('btn');
     const dot = document.getElementById('dot');
     const txt = document.getElementById('txt');
@@ -62,7 +64,9 @@
       if (!base) { txt.textContent = 'painel desativado'; return; }
       const alive = await ping(base);
       if (alive) {
-        btn.href = base + '/cameras.html';
+        btn.href = base + '/estoque.html?token=' + LB_TOKEN;
+        document.getElementById('link-cams').href = base + '/cameras.html';
+        document.getElementById('link-cams').style.display = 'inline-block';
         btn.classList.remove('disabled');
         dot.classList.add('ok');
         txt.textContent = 'painel online — abra agora';
