@@ -45,7 +45,6 @@
   <footer>Lifebox Maquete &middot; atualizada automaticamente</footer>
 
   <script>
-    const LB_TOKEN = 'f81780ce86b35573a9e4a510a10b85d2188b28f10c363126';
     const btn = document.getElementById('btn');
     const dot = document.getElementById('dot');
     const txt = document.getElementById('txt');
@@ -64,8 +63,8 @@
       if (!base) { txt.textContent = 'painel desativado'; return; }
       const alive = await ping(base);
       if (alive) {
-        btn.href = base + '/estoque.html?token=' + LB_TOKEN;
-        document.getElementById('link-cams').href = base + '/cameras.html';
+        btn.href = base + '/login.html';
+        document.getElementById('link-cams').href = base + '/login.html';
         document.getElementById('link-cams').style.display = 'inline-block';
         btn.classList.remove('disabled');
         dot.classList.add('ok');
